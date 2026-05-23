@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARUNAVI Restaurant | Delicious Food & Fast Delivery</title>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Premium Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="varunavi_logo.png" alt="VARUNAVI Logo">
+            <h1>VARUNAVI</h1>
+        </a>
+        <nav class="nav-links">
+            <a href="tel:9353243474" style="font-weight: 700; color: var(--color-gold);"><i class="fa-solid fa-phone"></i> 9353243474</a>
+            <a href="tel:8618684413" style="font-weight: 700; color: var(--color-gold);"><i class="fa-solid fa-phone"></i> 8618684413</a>
+            <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#" id="open-feedback-modal-btn" style="font-weight: 700; color: var(--color-gold);"><i class="fa-solid fa-star"></i> Rate Us</a>
+            <a href="admin.html" class="admin-link"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+            <button class="cart-btn" id="cart-toggle">
+                <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome To VARUNAVI Restaurant</h2>
+            <p>Delicious Food | Fast Delivery | Best Taste</p>
+        </div>
+    </section>
+
+    <!-- Special Combo Offers Panel -->
+    <section class="combos-section" id="combos-container-wrapper" style="display: none;">
+        <h2 class="offers-title"><i class="fa-solid fa-gift" style="color: gold;"></i> Today's Special Combo Offers <i class="fa-solid fa-gift" style="color: gold;"></i></h2>
+        <div class="combos-grid" id="combos-container">
+            <!-- Dynamic Combos loaded here -->
+        </div>
+    </section>
+
+    <!-- Foods & Specialties Section -->
+    <h1 class="menu-title"><i class="fa-solid fa-utensils" style="color: gold;"></i> Foods & Specialties</h1>
+    <main class="container" id="menu-container">
+        <!-- Spinner placeholder during load -->
+        <div style="grid-column: 1/-1; text-align: center; padding: 30px 0;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: gold; margin-bottom: 10px;"></i>
+            <p>Loading dishes...</p>
+        </div>
+    </main>
+
+    <!-- Chilled Soft Drinks Section -->
+    <h1 class="menu-title"><i class="fa-solid fa-bottle-water" style="color: gold;"></i> Chilled Soft Drinks</h1>
+    <main class="container" id="soft-drinks-container">
+        <!-- Spinner placeholder during load -->
+        <div style="grid-column: 1/-1; text-align: center; padding: 30px 0;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: gold; margin-bottom: 10px;"></i>
+            <p>Loading soft drinks...</p>
+        </div>
+    </main>
+
+    <!-- Cooling Beverages & Lassis Section -->
+    <h1 class="menu-title"><i class="fa-solid fa-glass-water" style="color: gold;"></i> Cooling Lassis & Shakes</h1>
+    <main class="container" id="cool-drinks-container">
+        <!-- Spinner placeholder during load -->
+        <div style="grid-column: 1/-1; text-align: center; padding: 30px 0;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: gold; margin-bottom: 10px;"></i>
+            <p>Loading cool drinks...</p>
+        </div>
+    </main>
+
+    <!-- 100% Fresh Fruit Juices Section -->
+    <h1 class="menu-title"><i class="fa-solid fa-lemon" style="color: gold;"></i> 100% Fresh Fruit Juices</h1>
+    <main class="container" id="fresh-juices-container">
+        <!-- Spinner placeholder during load -->
+        <div style="grid-column: 1/-1; text-align: center; padding: 30px 0;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: gold; margin-bottom: 10px;"></i>
+            <p>Loading fresh juices...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🍽️ VARUNAVI Restaurant</h2>
+        <p>Designed by Varunsrinivas &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <!-- Cart Drawer (Glassmorphic side drawer) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-cart-shopping" style="color: gold;"></i> Your Order</h2>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart-msg">Your cart is empty!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-receipt" style="color: gold;"></i> Place Your Order</h2>
+                <button class="close-modal" id="close-checkout-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="cust-name">Full Name</label>
+                    <input type="text" id="cust-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="cust-phone">Phone Number</label>
+                    <input type="tel" id="cust-phone" required placeholder="Enter 10-digit phone number" pattern="[0-9]{10}">
+                </div>
+                <div class="form-group" id="service-type-group">
+                    <label for="service-type">Order Type</label>
+                    <select id="service-type" required style="background: var(--bg-primary); color: white; border: 1px solid rgba(255,255,255,0.12); padding: 12px; border-radius: var(--border-radius-sm); font-size: 15px;">
+                        <option value="Delivery" selected>Home Delivery</option>
+                        <option value="DineIn">Dine-In (Select Table to Eat in Resto)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="table-select-group" style="display: none;">
+                    <label style="margin-bottom: 5px; font-weight: bold; color: var(--color-gold);">Dine-In Table Selector</label>
+                    <div class="tables-grid-layout" id="tables-selection-grid">
+                        <!-- Tables dynamically loaded here -->
+                    </div>
+                    <input type="hidden" id="selected-table-id" value="">
+                </div>
+                <div class="form-group" id="address-group">
+                    <label for="cust-address" id="address-label">Delivery Address</label>
+                    <textarea id="cust-address" required placeholder="Enter your complete delivery address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" required style="background: var(--bg-primary); color: white; border: 1px solid rgba(255,255,255,0.12); padding: 12px; border-radius: var(--border-radius-sm); font-size: 15px;">
+                        <option value="Cash" selected>Cash on Delivery (COD)</option>
+                        <option value="UPI">UPI / Online Payment (Scan QR)</option>
+                    </select>
+                </div>
+                <div class="order-summary-box">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-summary-items"></div>
+                    <div class="summary-total">Total: <span id="checkout-summary-total">₹0</span></div>
+                </div>
+                <button type="submit" class="submit-order-btn">Confirm & Order Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receipt / Bill Modal -->
+    <div class="modal" id="receipt-modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-receipt" style="color: gold;"></i> Your Bill Receipt</h2>
+                <button class="close-modal" id="close-receipt-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="receipt-container" id="receipt-bill-content">
+                <!-- Bill will be populated dynamically -->
+            </div>
+            <div style="padding: 0 25px 25px 25px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; gap: 15px;">
+                    <button class="submit-order-btn" style="background: #25D366; color: white;" onclick="sendOrderToWhatsApp('9353243474')">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Line 1
+                    </button>
+                    <button class="submit-order-btn" style="background: #25D366; color: white;" onclick="sendOrderToWhatsApp('8618684413')">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Line 2
+                    </button>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <button class="submit-order-btn" style="background: var(--color-success); color: white;" onclick="printBillDiv('receipt-bill-content')">
+                        <i class="fa-solid fa-print"></i> Print Bill
+                    </button>
+                    <button class="submit-order-btn" style="background: var(--bg-tertiary); color: white;" id="close-receipt-btn">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedback-modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-star" style="color: gold;"></i> Share Your Feedback</h2>
+                <button class="close-modal" id="close-feedback-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="feedback-form">
+                <div class="form-group">
+                    <label for="feedback-name">Your Name</label>
+                    <input type="text" id="feedback-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="feedback-phone">Phone Number</label>
+                    <input type="tel" id="feedback-phone" required placeholder="Enter 10-digit phone number" pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label style="margin-bottom: 5px; font-weight: bold; color: var(--color-gold);">Your Rating</label>
+                    <div class="star-rating-widget">
+                        <input type="radio" id="star5" name="feedback-rating" value="5" required /><label for="star5" title="5 Stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star4" name="feedback-rating" value="4" /><label for="star4" title="4 Stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star3" name="feedback-rating" value="3" /><label for="star3" title="3 Stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star2" name="feedback-rating" value="2" /><label for="star2" title="2 Stars"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star1" name="feedback-rating" value="1" /><label for="star1" title="1 Star"><i class="fa-solid fa-star"></i></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-comments">Comments / Reviews</label>
+                    <textarea id="feedback-comments" required placeholder="Describe your dining or delivery experience..." rows="4"></textarea>
+                </div>
+                <button type="submit" class="submit-order-btn">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Client Script -->
+    <script src="app.js"></script>
+</body>
+</html>

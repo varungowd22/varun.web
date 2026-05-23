@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARUNAVI Resto | Admin Dashboard</title>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Unified Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <img src="varunavi_logo.png" alt="VARUNAVI Logo">
+            <h1>VARUNAVI ADMIN</h1>
+        </a>
+        <nav class="nav-links">
+            <a href="/"><i class="fa-solid fa-house"></i> View Live Site</a>
+        </nav>
+    </header>
+
+    <!-- Admin Panel Container -->
+    <main class="admin-container">
+        
+        <div class="admin-header">
+            <h2>Dashboard Control</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="orders-section">
+                    <i class="fa-solid fa-receipt"></i> Customer Orders
+                </button>
+                <button class="tab-btn" data-tab="menu-section">
+                    <i class="fa-solid fa-utensils"></i> Menu Management
+                </button>
+                <button class="tab-btn" data-tab="tables-section">
+                    <i class="fa-solid fa-table"></i> Restaurant Tables
+                </button>
+                <button class="tab-btn" data-tab="feedback-section">
+                    <i class="fa-solid fa-star"></i> Customer Feedback
+                </button>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <section id="orders-section" class="tab-content active">
+            <div class="orders-grid" id="orders-list">
+                <!-- Orders will be dynamically rendered here -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px 0;">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x" style="color: gold; margin-bottom: 15px;"></i>
+                    <p>Loading active customer orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu-section" class="tab-content">
+            <div class="menu-admin-header">
+                <h3>Current Database Menu</h3>
+                <button class="add-item-btn" id="open-add-modal-btn">
+                    <i class="fa-solid fa-circle-plus"></i> Add New Dish
+                </button>
+            </div>
+            
+            <div class="menu-table-wrapper">
+                <table class="menu-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Dish Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-menu-list">
+                        <!-- Menu items will be dynamically loaded here -->
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px;">
+                                <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: gold; margin-bottom: 10px;"></i>
+                                <p>Loading menu items...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tables Section -->
+        <section id="tables-section" class="tab-content">
+            <div class="menu-admin-header">
+                <h3>Restaurant Seating & Booking</h3>
+            </div>
+            <div class="tables-grid-admin" id="admin-tables-list">
+                <!-- Tables will be dynamically rendered here -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px 0;">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x" style="color: gold; margin-bottom: 15px;"></i>
+                    <p>Loading table layouts...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback-section" class="tab-content">
+            <div class="menu-admin-header">
+                <h3>Customer Ratings & Reviews</h3>
+            </div>
+            <div class="feedback-grid-admin" id="admin-feedback-list">
+                <!-- Feedback will be dynamically rendered here -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px 0;">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x" style="color: gold; margin-bottom: 15px;"></i>
+                    <p>Loading reviews...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Menu Form Modal (Used for both Add & Edit) -->
+    <div class="modal" id="menu-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"><i class="fa-solid fa-utensils" style="color: gold;"></i> Add New Menu Item</h2>
+                <button class="close-modal" id="close-menu-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="menu-form">
+                <!-- Hidden input to track ID for updates -->
+                <input type="hidden" id="menu-item-id">
+                
+                <div class="form-group">
+                    <label for="item-name">Dish Name</label>
+                    <input type="text" id="item-name" required placeholder="e.g. Garlic Bread">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-price">Price (₹)</label>
+                        <input type="number" id="item-price" required min="1" placeholder="e.g. 199">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-category">Category</label>
+                        <select id="item-category">
+                            <option value="Main">Main</option>
+                            <option value="Side">Side</option>
+                            <option value="Soft Drink">Soft Drink</option>
+                            <option value="Cool Drink">Cool Drink</option>
+                            <option value="Fresh Juice">Fresh Juice</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-image">Image URL</label>
+                    <input type="url" id="item-image" placeholder="https://images.unsplash.com/photo-...">
+                </div>
+
+                <div class="form-group">
+                    <label for="item-desc">Description</label>
+                    <textarea id="item-desc" placeholder="Briefly describe this dish..." rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="submit-order-btn" id="save-menu-item-btn">Save Menu Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receipt / Bill Modal -->
+    <div class="modal" id="admin-receipt-modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-receipt" style="color: gold;"></i> Customer Bill Receipt</h2>
+                <button class="close-modal" id="close-admin-receipt-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="receipt-container" id="admin-receipt-bill-content">
+                <!-- Bill will be populated dynamically -->
+            </div>
+            <div style="padding: 0 25px 25px 25px; display: flex; gap: 15px;">
+                <button class="submit-order-btn" style="background: var(--color-success); color: white;" onclick="printBillDiv('admin-receipt-bill-content')">
+                    <i class="fa-solid fa-print"></i> Print Bill
+                </button>
+                <button class="submit-order-btn" style="background: var(--bg-tertiary); color: white;" id="close-admin-receipt-btn">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🍽️ VARUNAVI Restaurant Admin</h2>
+        <p>Dashboard Security Portal &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <!-- Admin JS Logic -->
+    <script src="admin.js"></script>
+</body>
+</html>
